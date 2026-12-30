@@ -1,6 +1,9 @@
+
 plugins {
     id 'com.android.application'
 }
+
+def releaseStoreFile = System.getenv("ANDROID_KEYSTORE_FILE")
 
 android {
     namespace 'ir.foroshgahabi.app'
@@ -14,12 +17,23 @@ android {
         versionName '1.0.0'
     }
 
+    signingConfigs {
+        release {
+            storeFile file(releaseStoreFile ?: "abi-release.jks")
+            storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+            keyAlias System.getenv("ANDROID_KEY_ALIAS")
+            keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix '.debug'
             versionNameSuffix '-debug'
         }
+
         release {
+            signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
